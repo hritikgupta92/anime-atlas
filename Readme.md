@@ -216,7 +216,7 @@ npm start                # Express serves dist/ and /api from one origin
 
 Tests mock OpenAI and Qdrant; Playwright intercepts chat/compare API calls. They do not consume cloud credits or mutate the catalog. The report endpoint uses the real saved report. E2E coverage includes questions, citations, follow-up context, conversation reset, retrieval comparison, chart toggling, franchise filters, rate-limit errors, and truncated streams. Vitest covers request validation, citation validation, stream parsing, report denominators, follow-up rewriting, no-result handling, and API behavior.
 
-For deployment, the simplest setup is one Node service: build with `npm ci && npm run build`, start with `npm start`, and configure the server environment variables. Express honors the host's `PORT`. This keeps the frontend and streaming API on the same origin; a separate frontend host needs an `/api` reverse proxy to this backend. The app has not been deployed externally.
+For deployment, the simplest setup is one Node service: build with `npm ci && npm run build`, start with `npm start`, and configure the server environment variables. Express honors the host's `PORT`. This keeps the frontend and streaming API on the same origin; a separate frontend host uses `VITE_API_BASE_URL` with an allowed CORS origin. The live deployment is documented below.
 
 The Qdrant SDK currently pins an affected Undici release. A package override selects patched Undici 7.30.1 without downgrading Qdrant or losing native BM25 support.
 
@@ -276,3 +276,52 @@ Both hosts are connected to the repository's `master` branch. Vercel has only `V
 **Free database lifecycle:** created 6 December 2026, expected 30-day expiry around 5 January 2027; confirm the exact date in Render. Migrate/export the existing ledger before expiry. Budget reservations must carry forward. When PostgreSQL is inaccessible the API fails closed for paid calls. Never solve an outage by disabling the guard or starting an empty ledger.
 
 For Git-triggered Vercel releases, this checkout uses the authenticated GitHub account's noreply email. Commits authored with a machine-local email can be blocked by Vercel even when the initial manually imported deployment succeeds. `.node-version` pins the supported Node runtime for consistent builds.
+
+
+### Supabase Free budget storage
+
+The API supports Supabase PostgreSQL through the existing `pg` client; no Supabase
+browser SDK or service-role API key is needed. Project: `anime-atlas`
+(`ezkjbwcwelcufrkeiuzn`). Use **Connect → Direct → Session pooler**, port 5432,
+for IPv4 connectivity from Render. Set the complete URI only in Render's secret
+`DATABASE_URL`, and set `BUDGET_DB_SCHEMA=atlas_private`. Percent-encode special
+characters in the database password. Never put this URI in Vercel or GitHub.
+
+Supabase connections always use TLS with certificate and hostname verification.
+If a custom CA is needed, set the PEM in server-only `DATABASE_SSL_CA` from
+Supabase's Database Settings. Do not disable verification. The database Data API
+is disabled for this project. Budget tables live in a private schema, revoke
+PUBLIC access and enable RLS with no browser policies. The database-owning backend
+role can access them. OpenAI and Qdrant remain separate services.
+
+For the existing Render ledger, deploy the migration-capable code first, keeping
+`DATABASE_URL` unchanged and `BUDGET_DB_SCHEMA` unset (legacy `public`). Then change
+these environment variables **together**:
+
+- `BUDGET_MIGRATION_SOURCE_URL`: the previous Render internal database URI.
+- `DATABASE_URL`: the new Supabase session-pooler URI with your database password.
+- `BUDGET_DB_SCHEMA`: `atlas_private`.
+
+Startup pauses the source under the same advisory transaction lock used by paid
+reservations, remembers its original pause state, and imports grouped microdollar
+reservations and controls into an empty target in one transaction. It verifies
+copied day/model totals and writes a fingerprint receipt. A retry skips an already
+imported identical snapshot; a changed source or a nonempty unrecognized target
+blocks startup. The source remains paused. Failed imports never start the API,
+so no paid requests can use a new empty allowance. Existing in-flight calls may
+finish against already reserved amounts.
+
+After a successful import, verify the migration log, target reservation totals,
+health, saved reports and a small live request. Then remove
+`BUDGET_MIGRATION_SOURCE_URL` so later restarts no longer depend on the old Render
+database. Keep the old database as a paused backup until verification is complete;
+this change does not delete it. `render.yaml` retains that legacy database resource
+but no longer overwrites `DATABASE_URL` with its connection string.
+
+Run owner commands against the same server-only `DATABASE_URL` and
+`BUDGET_DB_SCHEMA`. Free Supabase projects can pause after inactivity; if unavailable,
+new paid calls fail closed until resumed, while saved reports remain readable.
+Do not replace or clear the ledger when resuming. The existing Render database's
+30-day expiry still applies until this migration is actually completed.
+
+Connection reference: [Supabase PostgreSQL connections](https://supabase.com/docs/guides/database/connecting-to-postgres).

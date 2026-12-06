@@ -12,8 +12,8 @@ it('allows only the configured browser origin in production',async()=>{
 });
 it('refuses ephemeral SQLite on Render without a shared database',()=>{vi.stubEnv('RENDER','true');vi.stubEnv('DATABASE_URL','');expect(()=>createBudgetStore()).toThrow('requires DATABASE_URL');});
 it('fails closed when PostgreSQL cannot initialize',async()=>{
- const pool={query:vi.fn().mockRejectedValue(new Error('Database unavailable')),connect:vi.fn(),end:vi.fn()};const budget=createPostgresBudget({pool});
- await expect(budget.charge({model:'gpt-5-nano',input:'hello',max_output_tokens:100})).rejects.toThrow('Database unavailable');expect(pool.connect).not.toHaveBeenCalled();
+ const pool={connect:vi.fn().mockRejectedValue(new Error('Database unavailable')),end:vi.fn()};const budget=createPostgresBudget({pool});
+ await expect(budget.charge({model:'gpt-5-nano',input:'hello',max_output_tokens:100})).rejects.toThrow('Database unavailable');expect(pool.connect).toHaveBeenCalledOnce();
 });
 it('rolls back an exhausted reservation before releasing its transaction connection',async()=>{
  const query=vi.fn(async sql=>{
