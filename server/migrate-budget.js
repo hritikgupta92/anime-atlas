@@ -5,7 +5,7 @@ import {budgetTables,createBudgetPool,initializeBudgetDatabase,BUDGET_LOCK} from
 // the original pause state and the destination receipt instead of double charging.
 export async function migrateBudget({sourcePool, targetPool, sourceSchema='public', targetSchema=process.env.BUDGET_DB_SCHEMA||'atlas_private', id='render-to-supabase-v1'}={}) {
   const source=budgetTables(sourceSchema), target=budgetTables(targetSchema);
-  const s=await sourcePool.connect();
+  const s=await sourcePool.connect().catch(e=>{e.budgetStage='source-connect';throw e;});
   let snapshot;
   try {
     await s.query('BEGIN');
@@ -21,10 +21,10 @@ export async function migrateBudget({sourcePool, targetPool, sourceSchema='publi
     snapshot={charges:charges.rows,controls:controls.rows.filter(r=>!r.key.startsWith('migration:')).map(r=>r.key==='paused'?{...r,value:paused}:r)};
     if(!snapshot.controls.some(r=>r.key==='paused'))snapshot.controls.push({key:'paused',value:paused});
     await s.query('COMMIT');
-  } catch(e) {await s.query('ROLLBACK').catch(()=>{});throw e;} finally {s.release();}
+  } catch(e) {e.budgetStage='source-snapshot';await s.query('ROLLBACK').catch(()=>{});throw e;} finally {s.release();}
 
   const fingerprint=createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
-  const t=await targetPool.connect();
+  const t=await targetPool.connect().catch(e=>{e.budgetStage='target-connect';throw e;});
   try {
     await t.query('BEGIN');
     await t.query(`SELECT pg_advisory_xact_lock(${BUDGET_LOCK})`);
@@ -43,7 +43,7 @@ export async function migrateBudget({sourcePool, targetPool, sourceSchema='publi
     await t.query(`INSERT INTO ${target.migrations} VALUES ($1,$2)`,[id,fingerprint]);
     await t.query('COMMIT');
     return {alreadyImported:false,groups:snapshot.charges.length};
-  } catch(e) {await t.query('ROLLBACK').catch(()=>{});throw e;} finally {t.release();}
+  } catch(e) {e.budgetStage='target-import';await t.query('ROLLBACK').catch(()=>{});throw e;} finally {t.release();}
 }
 
 export async function migrateBudgetFromEnvironment() {
