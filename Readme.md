@@ -274,3 +274,5 @@ Verified live: API health, the 72-row saved report, exact production CORS origin
 Both hosts are connected to the repository's `master` branch. Vercel has only `VITE_API_BASE_URL`; provider keys are masked secrets in Render. Preview frontend origins are intentionally not included in `ALLOWED_ORIGINS`.
 
 **Free database lifecycle:** created 6 December 2026, expected 30-day expiry around 5 January 2027; confirm the exact date in Render. Migrate/export the existing ledger before expiry. Budget reservations must carry forward. When PostgreSQL is inaccessible the API fails closed for paid calls. Never solve an outage by disabling the guard or starting an empty ledger.
+
+For Git-triggered Vercel releases, this checkout uses the authenticated GitHub account's noreply email. Commits authored with a machine-local email can be blocked by Vercel even when the initial manually imported deployment succeeds. `.node-version` pins the supported Node runtime for consistent builds.
