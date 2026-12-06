@@ -16,7 +16,7 @@ services:
         sync: false
       - key: BUDGET_DB_SCHEMA
         sync: false
-      - key: BUDGET_MIGRATION_SOURCE_URL
+      - key: DATABASE_SSL_CA
         sync: false
       - key: OPENAI_API_KEY
         sync: false

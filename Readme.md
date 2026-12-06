@@ -325,3 +325,13 @@ Do not replace or clear the ledger when resuming. The existing Render database's
 30-day expiry still applies until this migration is actually completed.
 
 Connection reference: [Supabase PostgreSQL connections](https://supabase.com/docs/guides/database/connecting-to-postgres).
+
+**Migration verified — 6 December 2026:** the live API imported two day/model
+groups with $0.014561 of existing conservative reservations into Supabase,
+preserving `paused=false`. The migration receipt and RLS on all three private
+tables were checked in Supabase SQL Editor. Supabase's official CA from Database
+Settings is installed as `DATABASE_SSL_CA`; TLS verification remains enabled.
+A live Bleach question completed with source 269, and the evaluations dashboard
+loaded. The temporary `BUDGET_MIGRATION_SOURCE_URL` was removed after verification;
+the old Render database remains paused as a backup and is no longer required by
+the API. The earlier Render-expiry warnings describe the pre-migration deployment.
