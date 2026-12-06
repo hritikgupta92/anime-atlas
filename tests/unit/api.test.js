@@ -1,0 +1,10 @@
+import {it,expect,vi} from 'vitest';
+import request from 'supertest';
+import {createApp} from '../../server/app.js';
+function service(){return {chat:vi.fn(async function*(){yield {type:'delta',text:'A pirate story [21].'};yield {type:'done',sources:[{id:21}]};}),compare:vi.fn(async()=>({results:[]}))};}
+it('streams events and passes validated options to RAG',async()=>{const s=service();const r=await request(createApp({service:s})).post('/api/chat').send({question:'Pirates?',franchise:'One Piece'});expect(r.status).toBe(200);expect(r.headers['content-type']).toContain('ndjson');expect(r.text.trim().split('\n').map(JSON.parse).at(-1).type).toBe('done');expect(s.chat.mock.calls[0][0]).toMatchObject({mode:'dense',franchise:'One Piece'});});
+it('rejects invalid input before any cloud call',async()=>{const s=service();const r=await request(createApp({service:s})).post('/api/chat').send({question:'',history:[]});expect(r.status).toBe(400);expect(s.chat).not.toHaveBeenCalled();});
+it('masks upstream errors in streamed responses',async()=>{const s={chat:async function*(){throw new Error('SECRET_API_KEY');}};const r=await request(createApp({service:s})).post('/api/chat').send({question:'q'});expect(r.text).not.toContain('SECRET');expect(JSON.parse(r.text).type).toBe('error');});
+it('rate limits paid endpoints',async()=>{const app=createApp({service:service(),limit:1});await request(app).post('/api/chat').send({question:'q'});const r=await request(app).post('/api/compare').send({question:'q'});expect(r.status).toBe(429);});
+it('serves saved evidence without model calls',async()=>{const s=service();const r=await request(createApp({service:s})).get('/api/evaluations');expect(r.body.corpusSize).toBe(2000);expect(r.body.rows).toHaveLength(72);expect(s.chat).not.toHaveBeenCalled();});
+it('handles malformed JSON with a safe response',async()=>{const r=await request(createApp({service:service()})).post('/api/chat').set('Content-Type','application/json').send('{oops');expect(r.status).toBe(400);expect(r.body.error).toBe('Invalid request body.');});

@@ -1,0 +1,17 @@
+.env
+node_modules
+data/raw/
+data/processed/
+data/cache/
+__pycache__/
+
+dist/
+playwright-report/
+test-results/
+coverage/
+.env.*
+!.env.example
+
+data/runtime/
+.agents/
+.vercel/

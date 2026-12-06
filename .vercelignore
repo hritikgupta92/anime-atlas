@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.agents/
+.git/
+data/
+node_modules/
+prototype/
+test-results/
+playwright-report/

@@ -1,0 +1,3550 @@
+{
+  "createdAt": "2026-12-05T22:38:27.791Z",
+  "collection": "anime_catalog",
+  "corpusSize": 2000,
+  "corpusSha256": "a2552426f24698b593cdab88eacdb67b7bdfa53bb021cc7e5b7a4060b8b85036",
+  "casesSha256": "dc0bea0a24f584ddb58682a9fe2766348db65546bf861b0413a184a805ed737d",
+  "embeddingModel": "text-embedding-3-small",
+  "dimensions": 1536,
+  "answerModel": "gpt-4o-mini",
+  "candidateLimit": 20,
+  "rrfK": 60,
+  "embeddingTokens": 406,
+  "limitations": [
+    "Small developer-authored benchmark; not a held-out generalization claim.",
+    "Known relevant record labels are not exhaustive relevance judgments.",
+    "Answer term/citation checks are heuristics, not semantic grounding scores; inspect saved answers.",
+    "Latency is one sequential remote run, excluding question embedding and not a load test.",
+    "Filter cases supply structured filters; they do not evaluate natural-language filter extraction."
+  ],
+  "summary": {
+    "dense": {
+      "answerableQueries": 20,
+      "hitAt5": 0.9,
+      "mrrAt5": 0.835,
+      "meanRetrievalMs": 148.82445145833375,
+      "filterCompliance": 1
+    },
+    "bm25": {
+      "answerableQueries": 20,
+      "hitAt5": 0.6,
+      "mrrAt5": 0.5666666666666667,
+      "meanRetrievalMs": 155.30363541666688,
+      "filterCompliance": 1
+    },
+    "hybrid": {
+      "answerableQueries": 20,
+      "hitAt5": 0.85,
+      "mrrAt5": 0.555,
+      "meanRetrievalMs": 149.76317379166738,
+      "filterCompliance": 1
+    }
+  },
+  "answerSummary": {
+    "attempted": 24,
+    "completed": 24,
+    "errors": 0,
+    "expectedTermsPassRate": 0.9,
+    "abstentionAccuracy": 0.9166666666666666,
+    "unanswerableAbstentionRate": 1,
+    "citationIdValidity": 1,
+    "citationConsistency": 0.9583333333333334,
+    "expectedSourceCitationRate": 0.85,
+    "inputTokens": 38281,
+    "outputTokens": 1323
+  },
+  "rows": [
+    {
+      "caseId": "op-title",
+      "franchise": "One Piece",
+      "kind": "exact",
+      "mode": "dense",
+      "question": "What is the premise of the original One Piece TV series?",
+      "retrievalMs": 150.30533400000013,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.67490757
+        },
+        {
+          "id": 459,
+          "title": "One Piece Movie 01",
+          "score": 0.5981552
+        },
+        {
+          "id": 36215,
+          "title": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+          "score": 0.58943194
+        },
+        {
+          "id": 60108,
+          "title": "One Piece: Gyojin Tou-hen",
+          "score": 0.5720814
+        },
+        {
+          "id": 1237,
+          "title": "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
+          "score": 0.5602863
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-title",
+      "franchise": "One Piece",
+      "kind": "exact",
+      "mode": "bm25",
+      "question": "What is the premise of the original One Piece TV series?",
+      "retrievalMs": 427.5563750000001,
+      "retrieved": [
+        {
+          "id": 61293,
+          "title": "Koisuru One Piece",
+          "score": 17.415
+        },
+        {
+          "id": 9999,
+          "title": "One Piece 3D: Mugiwara Chase",
+          "score": 14.225651
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 11.7713585
+        },
+        {
+          "id": 31289,
+          "title": "One Piece: Episode of Sabo - 3 Kyoudai no Kizuna Kiseki no Saikai to Uketsugareru Ishi",
+          "score": 11.710984
+        },
+        {
+          "id": 2020,
+          "title": "One Piece: Nenmatsu Tokubetsu Kikaku! Mugiwara no Luffy Oyabun Torimonochou",
+          "score": 10.933152
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-title",
+      "franchise": "One Piece",
+      "kind": "exact",
+      "mode": "hybrid",
+      "question": "What is the premise of the original One Piece TV series?",
+      "retrievalMs": 152.48345800000016,
+      "retrieved": [
+        {
+          "id": 33606,
+          "title": "One Piece Film: Gold Episode 0 - 711 ver.",
+          "score": 0.02871795
+        },
+        {
+          "id": 16143,
+          "title": "One Piece: Kinkyuu Kikaku One Piece Kanzen Kouryakuhou",
+          "score": 0.028006267
+        },
+        {
+          "id": 61293,
+          "title": "Koisuru One Piece",
+          "score": 0.016666668
+        },
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.016666668
+        },
+        {
+          "id": 9999,
+          "title": "One Piece 3D: Mugiwara Chase",
+          "score": 0.016393442
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.25
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original One Piece TV series follows Monkey D. Luffy, a carefree teenager who survives a whirlpool and ends up on a pirate ship under attack. Luffy, who aspires to become the King of the Pirates, seeks the legendary treasure known as the One Piece. Despite lacking a crew and a ship, he possesses superhuman abilities and an indomitable spirit, inspiring others as he gathers unique companions for his adventurous journey across perilous seas in pursuit of his dream [21].",
+        "sourceIds": [
+          21
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1322,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 114,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1436
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 21,
+            "title": "One Piece",
+            "url": "https://myanimelist.net/anime/21/One_Piece"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2767.900417
+    },
+    {
+      "caseId": "op-paraphrase",
+      "franchise": "One Piece",
+      "kind": "paraphrase",
+      "mode": "dense",
+      "question": "Which original pirate anime follows a boy rescued from a barrel who sets out to find a legendary treasure?",
+      "retrievalMs": 154.8442499999992,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.5297326
+        },
+        {
+          "id": 36215,
+          "title": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+          "score": 0.513675
+        },
+        {
+          "id": 1237,
+          "title": "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
+          "score": 0.50626457
+        },
+        {
+          "id": 1094,
+          "title": "One Piece: Umi no Heso no Daibouken-hen",
+          "score": 0.4914409
+        },
+        {
+          "id": 466,
+          "title": "One Piece: Taose! Kaizoku Ganzack",
+          "score": 0.48795587
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-paraphrase",
+      "franchise": "One Piece",
+      "kind": "paraphrase",
+      "mode": "bm25",
+      "question": "Which original pirate anime follows a boy rescued from a barrel who sets out to find a legendary treasure?",
+      "retrievalMs": 144.96500000000015,
+      "retrieved": [
+        {
+          "id": 36215,
+          "title": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+          "score": 20.702057
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 19.382658
+        },
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 15.789664
+        },
+        {
+          "id": 1237,
+          "title": "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
+          "score": 15.520799
+        },
+        {
+          "id": 459,
+          "title": "One Piece Movie 01",
+          "score": 14.12912
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.3333333333333333
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-paraphrase",
+      "franchise": "One Piece",
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "question": "Which original pirate anime follows a boy rescued from a barrel who sets out to find a legendary treasure?",
+      "retrievalMs": 150.74258400000053,
+      "retrieved": [
+        {
+          "id": 36215,
+          "title": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+          "score": 0.03306011
+        },
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.032795697
+        },
+        {
+          "id": 1237,
+          "title": "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
+          "score": 0.032002047
+        },
+        {
+          "id": 459,
+          "title": "One Piece Movie 01",
+          "score": 0.030776516
+        },
+        {
+          "id": 38419,
+          "title": "Tokyo One Piece Tower: Tongari Shima no Dai Hihou",
+          "score": 0.028624002
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.5
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original pirate anime that follows a boy rescued from a barrel who sets out to find a legendary treasure is \"One Piece\". The story begins with Monkey D. Luffy, who survives in a barrel and embarks on a journey to pursue the coveted One Piece treasure and the title of King of the Pirates [21].",
+        "sourceIds": [
+          21
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 2170,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 81,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2251
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 21,
+            "title": "One Piece",
+            "url": "https://myanimelist.net/anime/21/One_Piece"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2296.6590000000006
+    },
+    {
+      "caseId": "op-goal",
+      "franchise": "One Piece",
+      "kind": "fact",
+      "mode": "dense",
+      "question": "In the One Piece synopsis, what title does Monkey D. Luffy want to earn?",
+      "retrievalMs": 147.69225000000006,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.6162114
+        },
+        {
+          "id": 36215,
+          "title": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+          "score": 0.5426745
+        },
+        {
+          "id": 25161,
+          "title": "One Piece 3D2Y: Ace no shi wo Koete! Luffy Nakama Tono Chikai",
+          "score": 0.5386647
+        },
+        {
+          "id": 60108,
+          "title": "One Piece: Gyojin Tou-hen",
+          "score": 0.5107517
+        },
+        {
+          "id": 2386,
+          "title": "One Piece: Yume no Soccer Ou!",
+          "score": 0.5079685
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-goal",
+      "franchise": "One Piece",
+      "kind": "fact",
+      "mode": "bm25",
+      "question": "In the One Piece synopsis, what title does Monkey D. Luffy want to earn?",
+      "retrievalMs": 143.26887500000157,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 23.423574
+        },
+        {
+          "id": 460,
+          "title": "One Piece Movie 02: Nejimaki-jima no Daibouken",
+          "score": 22.873615
+        },
+        {
+          "id": 60108,
+          "title": "One Piece: Gyojin Tou-hen",
+          "score": 22.818926
+        },
+        {
+          "id": 50696,
+          "title": "One Piece: Barto no Himitsu no Heya!",
+          "score": 22.687893
+        },
+        {
+          "id": 25161,
+          "title": "One Piece 3D2Y: Ace no shi wo Koete! Luffy Nakama Tono Chikai",
+          "score": 22.630571
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-goal",
+      "franchise": "One Piece",
+      "kind": "fact",
+      "mode": "hybrid",
+      "question": "In the One Piece synopsis, what title does Monkey D. Luffy want to earn?",
+      "retrievalMs": 147.05508400000144,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.033333335
+        },
+        {
+          "id": 60108,
+          "title": "One Piece: Gyojin Tou-hen",
+          "score": 0.032002047
+        },
+        {
+          "id": 25161,
+          "title": "One Piece 3D2Y: Ace no shi wo Koete! Luffy Nakama Tono Chikai",
+          "score": 0.03175403
+        },
+        {
+          "id": 460,
+          "title": "One Piece Movie 02: Nejimaki-jima no Daibouken",
+          "score": 0.03028233
+        },
+        {
+          "id": 36215,
+          "title": "One Piece: Episode of East Blue - Luffy to 4-nin no Nakama no Daibouken",
+          "score": 0.030092072
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "Monkey D. Luffy wants to earn the title of King of the Pirates as he pursues the coveted One Piece treasure [21].",
+        "sourceIds": [
+          21
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 2154,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 43,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2197
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 21,
+            "title": "One Piece",
+            "url": "https://myanimelist.net/anime/21/One_Piece"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1940.7241670000003
+    },
+    {
+      "caseId": "op-studio",
+      "franchise": "One Piece",
+      "kind": "metadata",
+      "mode": "dense",
+      "question": "Which studio made the original One Piece series, and what year did it start?",
+      "retrievalMs": 150.82129200000054,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.62041396
+        },
+        {
+          "id": 459,
+          "title": "One Piece Movie 01",
+          "score": 0.5577332
+        },
+        {
+          "id": 60108,
+          "title": "One Piece: Gyojin Tou-hen",
+          "score": 0.5405477
+        },
+        {
+          "id": 8740,
+          "title": "One Piece Film: Strong World Episode 0",
+          "score": 0.5335288
+        },
+        {
+          "id": 28683,
+          "title": "One Piece: Episode of Alabasta - Prologue",
+          "score": 0.52488273
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-studio",
+      "franchise": "One Piece",
+      "kind": "metadata",
+      "mode": "bm25",
+      "question": "Which studio made the original One Piece series, and what year did it start?",
+      "retrievalMs": 142.47083399999974,
+      "retrieved": [
+        {
+          "id": 31289,
+          "title": "One Piece: Episode of Sabo - 3 Kyoudai no Kizuna Kiseki no Saikai to Uketsugareru Ishi",
+          "score": 14.826281
+        },
+        {
+          "id": 2020,
+          "title": "One Piece: Nenmatsu Tokubetsu Kikaku! Mugiwara no Luffy Oyabun Torimonochou",
+          "score": 14.120952
+        },
+        {
+          "id": 9999,
+          "title": "One Piece 3D: Mugiwara Chase",
+          "score": 13.974241
+        },
+        {
+          "id": 55791,
+          "title": "[Oshi no Ko] 2nd Season",
+          "score": 13.906911
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 13.638707
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-studio",
+      "franchise": "One Piece",
+      "kind": "metadata",
+      "mode": "hybrid",
+      "question": "Which studio made the original One Piece series, and what year did it start?",
+      "retrievalMs": 146.11762499999895,
+      "retrieved": [
+        {
+          "id": 12859,
+          "title": "One Piece Film: Z",
+          "score": 0.030309988
+        },
+        {
+          "id": 9999,
+          "title": "One Piece 3D: Mugiwara Chase",
+          "score": 0.03001792
+        },
+        {
+          "id": 33606,
+          "title": "One Piece Film: Gold Episode 0 - 711 ver.",
+          "score": 0.026666667
+        },
+        {
+          "id": 31289,
+          "title": "One Piece: Episode of Sabo - 3 Kyoudai no Kizuna Kiseki no Saikai to Uketsugareru Ishi",
+          "score": 0.016666668
+        },
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.016666668
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.2
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original One Piece series was made by Toei Animation and started in the year 1999 [21].",
+        "sourceIds": [
+          21
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1516,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 38,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1554
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 21,
+            "title": "One Piece",
+            "url": "https://myanimelist.net/anime/21/One_Piece"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2162.9883339999997
+    },
+    {
+      "caseId": "bleach-title",
+      "franchise": "Bleach",
+      "kind": "exact",
+      "mode": "dense",
+      "question": "What is the premise of the original Bleach TV series?",
+      "retrievalMs": 149.16604200000074,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.65074074
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.5513727
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 0.53477484
+        },
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 0.529143
+        },
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 0.5285873
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-title",
+      "franchise": "Bleach",
+      "kind": "exact",
+      "mode": "bm25",
+      "question": "What is the premise of the original Bleach TV series?",
+      "retrievalMs": 141.5789169999989,
+      "retrieved": [
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 11.7713585
+        },
+        {
+          "id": 35118,
+          "title": "Bleach KaraBuri!: Gotei Juusan Yatai Daisakusen!",
+          "score": 10.548153
+        },
+        {
+          "id": 762,
+          "title": "Bleach: Memories in the Rain",
+          "score": 9.97824
+        },
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 9.736372
+        },
+        {
+          "id": 4107,
+          "title": "Tengen Toppa Gurren Lagann Movie 1: Gurren-hen",
+          "score": 9.556185
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-title",
+      "franchise": "Bleach",
+      "kind": "exact",
+      "mode": "hybrid",
+      "question": "What is the premise of the original Bleach TV series?",
+      "retrievalMs": 153.05804100000023,
+      "retrieved": [
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 0.031746034
+        },
+        {
+          "id": 762,
+          "title": "Bleach: Memories in the Rain",
+          "score": 0.030621786
+        },
+        {
+          "id": 54171,
+          "title": "Bleach: Shuku! Rukia Dakkan! Kagayaku! Shinigami Juuban Shoubu! Mitai Shinigami Doon to Misemasu Special",
+          "score": 0.03053613
+        },
+        {
+          "id": 35118,
+          "title": "Bleach KaraBuri!: Gotei Juusan Yatai Daisakusen!",
+          "score": 0.03028233
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.03028233
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original Bleach TV series follows Ichigo Kurosaki, a teenager who becomes a Substitute Soul Reaper after gaining the powers of Rukia Kuchiki, a Soul Reaper herself. Ichigo's new role involves protecting the living world from evil spirits known as Hollows, while also guiding lost souls to the Soul Society. The series explores his battles against various foes, including Hollows and other supernatural entities, as he navigates his responsibilities and relationships with friends and allies [41467].",
+        "sourceIds": [
+          41467
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1646,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 117,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1763
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 41467,
+            "title": "Bleach: Sennen Kessen-hen",
+            "url": "https://myanimelist.net/anime/41467/Bleach__Sennen_Kessen-hen"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": false
+      },
+      "answerMs": 2580.5305000000008
+    },
+    {
+      "caseId": "bleach-paraphrase",
+      "franchise": "Bleach",
+      "kind": "paraphrase",
+      "mode": "dense",
+      "question": "Identify the original anime about a schoolboy whose family is attacked by a soul-devouring spirit and who inherits a wounded spirit hunter's powers.",
+      "retrievalMs": 145.80054200000086,
+      "retrieved": [
+        {
+          "id": 3588,
+          "title": "Soul Eater",
+          "score": 0.5568468
+        },
+        {
+          "id": 21507,
+          "title": "Soul Eater NOT!",
+          "score": 0.5317804
+        },
+        {
+          "id": 44203,
+          "title": "Seirei Gensouki",
+          "score": 0.5281078
+        },
+        {
+          "id": 154,
+          "title": "Shaman King",
+          "score": 0.51418746
+        },
+        {
+          "id": 2596,
+          "title": "Shinreigari",
+          "score": 0.51343024
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-paraphrase",
+      "franchise": "Bleach",
+      "kind": "paraphrase",
+      "mode": "bm25",
+      "question": "Identify the original anime about a schoolboy whose family is attacked by a soul-devouring spirit and who inherits a wounded spirit hunter's powers.",
+      "retrievalMs": 144.2145840000012,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 22.308002
+        },
+        {
+          "id": 137,
+          "title": "Hunter x Hunter: Original Video Animation",
+          "score": 15.5238695
+        },
+        {
+          "id": 21507,
+          "title": "Soul Eater NOT!",
+          "score": 15.042754
+        },
+        {
+          "id": 49114,
+          "title": "Vanitas no Karte Part 2",
+          "score": 14.122901
+        },
+        {
+          "id": 8142,
+          "title": "Colorful (Movie)",
+          "score": 13.71299
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-paraphrase",
+      "franchise": "Bleach",
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "question": "Identify the original anime about a schoolboy whose family is attacked by a soul-devouring spirit and who inherits a wounded spirit hunter's powers.",
+      "retrievalMs": 149.08850000000166,
+      "retrieved": [
+        {
+          "id": 21507,
+          "title": "Soul Eater NOT!",
+          "score": 0.032522473
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.03137255
+        },
+        {
+          "id": 3588,
+          "title": "Soul Eater",
+          "score": 0.016666668
+        },
+        {
+          "id": 137,
+          "title": "Hunter x Hunter: Original Video Animation",
+          "score": 0.016393442
+        },
+        {
+          "id": 44203,
+          "title": "Seirei Gensouki",
+          "score": 0.016129032
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.5
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original anime about a schoolboy whose family is attacked by a soul-devouring spirit and who inherits a wounded spirit hunter's powers is \"Bleach\". In this series, Ichigo Kurosaki becomes a Soul Reaper after his family is attacked by a Hollow, a corrupt spirit that seeks to devour human souls [269].",
+        "sourceIds": [
+          269
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1774,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 84,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1858
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 269,
+            "title": "Bleach",
+            "url": "https://myanimelist.net/anime/269/Bleach"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2848.7997910000013
+    },
+    {
+      "caseId": "bleach-powers",
+      "franchise": "Bleach",
+      "kind": "fact",
+      "mode": "dense",
+      "question": "Who gives Ichigo Kurosaki her powers at the beginning of Bleach?",
+      "retrievalMs": 148.2802499999998,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.5161449
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.43082526
+        },
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 0.42500284
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 0.40724224
+        },
+        {
+          "id": 54171,
+          "title": "Bleach: Shuku! Rukia Dakkan! Kagayaku! Shinigami Juuban Shoubu! Mitai Shinigami Doon to Misemasu Special",
+          "score": 0.40333727
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-powers",
+      "franchise": "Bleach",
+      "kind": "fact",
+      "mode": "bm25",
+      "question": "Who gives Ichigo Kurosaki her powers at the beginning of Bleach?",
+      "retrievalMs": 143.3182080000006,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 28.321438
+        },
+        {
+          "id": 4835,
+          "title": "Bleach Movie 3: Fade to Black - Kimi no Na wo Yobu",
+          "score": 24.34326
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 23.534678
+        },
+        {
+          "id": 8247,
+          "title": "Bleach Movie 4: Jigoku-hen",
+          "score": 23.29855
+        },
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 23.24341
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-powers",
+      "franchise": "Bleach",
+      "kind": "fact",
+      "mode": "hybrid",
+      "question": "Who gives Ichigo Kurosaki her powers at the beginning of Bleach?",
+      "retrievalMs": 152.921957999999,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.033333335
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.032522473
+        },
+        {
+          "id": 4835,
+          "title": "Bleach Movie 3: Fade to Black - Kimi no Na wo Yobu",
+          "score": 0.031318814
+        },
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 0.031280547
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 0.03079839
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "Ichigo Kurosaki receives his powers from Rukia Kuchiki at the beginning of Bleach, after she is injured while protecting his family from a Hollow [269].",
+        "sourceIds": [
+          269
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1986,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 51,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2037
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 269,
+            "title": "Bleach",
+            "url": "https://myanimelist.net/anime/269/Bleach"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1895.5043750000004
+    },
+    {
+      "caseId": "bleach-episodes",
+      "franchise": "Bleach",
+      "kind": "metadata",
+      "mode": "dense",
+      "question": "How many episodes are listed for the original Bleach TV series, excluding its sequels?",
+      "retrievalMs": 151.4126670000005,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.58564067
+        },
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 0.48851633
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.48651874
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 0.47763455
+        },
+        {
+          "id": 834,
+          "title": "Bleach: The Sealed Sword Frenzy",
+          "score": 0.4739437
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-episodes",
+      "franchise": "Bleach",
+      "kind": "metadata",
+      "mode": "bm25",
+      "question": "How many episodes are listed for the original Bleach TV series, excluding its sequels?",
+      "retrievalMs": 143.1110000000008,
+      "retrieved": [
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 14.63503
+        },
+        {
+          "id": 36885,
+          "title": "Saenai Heroine no Sodatekata Fine",
+          "score": 14.439174
+        },
+        {
+          "id": 22097,
+          "title": "Magi: Sinbad no Bouken",
+          "score": 12.471722
+        },
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 12.312109
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 12.251661
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-episodes",
+      "franchise": "Bleach",
+      "kind": "metadata",
+      "mode": "hybrid",
+      "question": "How many episodes are listed for the original Bleach TV series, excluding its sequels?",
+      "retrievalMs": 153.53408399999898,
+      "retrieved": [
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 0.031544957
+        },
+        {
+          "id": 1686,
+          "title": "Bleach Movie 1: Memories of Nobody",
+          "score": 0.03137255
+        },
+        {
+          "id": 834,
+          "title": "Bleach: The Sealed Sword Frenzy",
+          "score": 0.031009614
+        },
+        {
+          "id": 762,
+          "title": "Bleach: Memories in the Rain",
+          "score": 0.029857397
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.02965368
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.2
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original Bleach TV series has 366 episodes [269].",
+        "sourceIds": [
+          269
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1676,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 29,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1705
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 269,
+            "title": "Bleach",
+            "url": "https://myanimelist.net/anime/269/Bleach"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1850.2326670000002
+    },
+    {
+      "caseId": "db-title",
+      "franchise": "Dragon Ball",
+      "kind": "exact",
+      "mode": "dense",
+      "question": "What is the premise of the original Dragon Ball series, not Dragon Ball Z?",
+      "retrievalMs": 151.24095800000214,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.61757874
+        },
+        {
+          "id": 813,
+          "title": "Dragon Ball Z",
+          "score": 0.6158629
+        },
+        {
+          "id": 6033,
+          "title": "Dragon Ball Kai",
+          "score": 0.56709826
+        },
+        {
+          "id": 30694,
+          "title": "Dragon Ball Super",
+          "score": 0.5617884
+        },
+        {
+          "id": 225,
+          "title": "Dragon Ball GT",
+          "score": 0.5551771
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-title",
+      "franchise": "Dragon Ball",
+      "kind": "exact",
+      "mode": "bm25",
+      "question": "What is the premise of the original Dragon Ball series, not Dragon Ball Z?",
+      "retrievalMs": 144.32458300000144,
+      "retrieved": [
+        {
+          "id": 6714,
+          "title": "Dragon Ball Z: Atsumare! Gokuu World",
+          "score": 25.592937
+        },
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 21.115532
+        },
+        {
+          "id": 894,
+          "title": "Dragon Ball Z Movie 01: Ora no Gohan wo Kaese!!",
+          "score": 20.880205
+        },
+        {
+          "id": 10017,
+          "title": "Dragon Ball: Super Saiya-jin Zetsumetsu Keikaku",
+          "score": 20.639332
+        },
+        {
+          "id": 986,
+          "title": "Dragon Ball Z Special 1: Tatta Hitori no Saishuu Kessen",
+          "score": 20.454386
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-title",
+      "franchise": "Dragon Ball",
+      "kind": "exact",
+      "mode": "hybrid",
+      "question": "What is the premise of the original Dragon Ball series, not Dragon Ball Z?",
+      "retrievalMs": 149.01733299999978,
+      "retrieved": [
+        {
+          "id": 6033,
+          "title": "Dragon Ball Kai",
+          "score": 0.030834913
+        },
+        {
+          "id": 984,
+          "title": "Dragon Ball Z: Saiya-jin Zetsumetsu Keikaku",
+          "score": 0.02967033
+        },
+        {
+          "id": 10017,
+          "title": "Dragon Ball: Super Saiya-jin Zetsumetsu Keikaku",
+          "score": 0.029386532
+        },
+        {
+          "id": 894,
+          "title": "Dragon Ball Z Movie 01: Ora no Gohan wo Kaese!!",
+          "score": 0.029116046
+        },
+        {
+          "id": 897,
+          "title": "Dragon Ball Z Movie 04: Super Saiyajin da Son Gokuu",
+          "score": 0.029009879
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The catalog does not provide the premise of the original Dragon Ball series.",
+        "sourceIds": [],
+        "insufficientContext": true,
+        "usage": {
+          "input_tokens": 1807,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 28,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1835
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": []
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": false,
+        "abstentionCorrect": false,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": false
+      },
+      "answerMs": 1971.1884580000005
+    },
+    {
+      "caseId": "db-paraphrase",
+      "franchise": "Dragon Ball",
+      "kind": "paraphrase",
+      "mode": "dense",
+      "question": "Which original anime starts with a girl meeting a boy living alone in the woods while seeking seven wish-granting artifacts?",
+      "retrievalMs": 149.1375420000004,
+      "retrieved": [
+        {
+          "id": 38735,
+          "title": "7 Seeds",
+          "score": 0.5452041
+        },
+        {
+          "id": 9760,
+          "title": "Hoshi wo Ou Kodomo",
+          "score": 0.5290777
+        },
+        {
+          "id": 21561,
+          "title": "Ryuugajou Nanana no Maizoukin",
+          "score": 0.50461876
+        },
+        {
+          "id": 25157,
+          "title": "Trinity Seven",
+          "score": 0.49644452
+        },
+        {
+          "id": 38329,
+          "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+          "score": 0.49528027
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-paraphrase",
+      "franchise": "Dragon Ball",
+      "kind": "paraphrase",
+      "mode": "bm25",
+      "question": "Which original anime starts with a girl meeting a boy living alone in the woods while seeking seven wish-granting artifacts?",
+      "retrievalMs": 142.1649580000012,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 25.953522
+        },
+        {
+          "id": 23251,
+          "title": "Gugure! Kokkuri-san",
+          "score": 14.504566
+        },
+        {
+          "id": 28805,
+          "title": "Bakemono no Ko",
+          "score": 14.216568
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 13.920007
+        },
+        {
+          "id": 16009,
+          "title": "Kamisama no Inai Nichiyoubi",
+          "score": 13.519473
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-paraphrase",
+      "franchise": "Dragon Ball",
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "question": "Which original anime starts with a girl meeting a boy living alone in the woods while seeking seven wish-granting artifacts?",
+      "retrievalMs": 146.5195840000015,
+      "retrieved": [
+        {
+          "id": 28805,
+          "title": "Bakemono no Ko",
+          "score": 0.029642545
+        },
+        {
+          "id": 237,
+          "title": "Koukyoushihen Eureka Seven",
+          "score": 0.028381642
+        },
+        {
+          "id": 38735,
+          "title": "7 Seeds",
+          "score": 0.016666668
+        },
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.016666668
+        },
+        {
+          "id": 23251,
+          "title": "Gugure! Kokkuri-san",
+          "score": 0.016393442
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.25
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original anime that starts with a girl meeting a boy living alone in the woods while seeking seven wish-granting artifacts is \"Dragon Ball\". In this series, Gokuu Son, a young boy living alone, encounters Bulma, who is searching for the magical Dragon Balls that grant wishes. They embark on a journey together after she makes a deal with him for one of the Dragon Balls she needs [223].",
+        "sourceIds": [
+          223
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1941,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 101,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2042
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 223,
+            "title": "Dragon Ball",
+            "url": "https://myanimelist.net/anime/223/Dragon_Ball"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2500.7997499999983
+    },
+    {
+      "caseId": "db-wish",
+      "franchise": "Dragon Ball",
+      "kind": "fact",
+      "mode": "dense",
+      "question": "According to the original Dragon Ball synopsis, what does Bulma want to wish for?",
+      "retrievalMs": 146.22029199999815,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.5437056
+        },
+        {
+          "id": 892,
+          "title": "Dragon Ball Movie 3: Makafushigi Daibouken",
+          "score": 0.48755717
+        },
+        {
+          "id": 56894,
+          "title": "Dragon Ball Daima",
+          "score": 0.4844287
+        },
+        {
+          "id": 225,
+          "title": "Dragon Ball GT",
+          "score": 0.48222178
+        },
+        {
+          "id": 813,
+          "title": "Dragon Ball Z",
+          "score": 0.46837673
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-wish",
+      "franchise": "Dragon Ball",
+      "kind": "fact",
+      "mode": "bm25",
+      "question": "According to the original Dragon Ball synopsis, what does Bulma want to wish for?",
+      "retrievalMs": 142.7833329999994,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 24.755825
+        },
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 24.495861
+        },
+        {
+          "id": 897,
+          "title": "Dragon Ball Z Movie 04: Super Saiyajin da Son Gokuu",
+          "score": 23.039019
+        },
+        {
+          "id": 892,
+          "title": "Dragon Ball Movie 3: Makafushigi Daibouken",
+          "score": 22.71356
+        },
+        {
+          "id": 502,
+          "title": "Dragon Ball Movie 1: Shen Long no Densetsu",
+          "score": 20.219471
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-wish",
+      "franchise": "Dragon Ball",
+      "kind": "fact",
+      "mode": "hybrid",
+      "question": "According to the original Dragon Ball synopsis, what does Bulma want to wish for?",
+      "retrievalMs": 151.7913750000007,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.033333335
+        },
+        {
+          "id": 892,
+          "title": "Dragon Ball Movie 3: Makafushigi Daibouken",
+          "score": 0.03226646
+        },
+        {
+          "id": 225,
+          "title": "Dragon Ball GT",
+          "score": 0.0305789
+        },
+        {
+          "id": 897,
+          "title": "Dragon Ball Z Movie 04: Super Saiyajin da Son Gokuu",
+          "score": 0.030414745
+        },
+        {
+          "id": 502,
+          "title": "Dragon Ball Movie 1: Shen Long no Densetsu",
+          "score": 0.029138513
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "Bulma wants to gather the Dragon Balls to wish for a perfect boyfriend [223].",
+        "sourceIds": [
+          223
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1733,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 33,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1766
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 223,
+            "title": "Dragon Ball",
+            "url": "https://myanimelist.net/anime/223/Dragon_Ball"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1844.503084
+    },
+    {
+      "caseId": "db-year",
+      "franchise": "Dragon Ball",
+      "kind": "metadata",
+      "mode": "dense",
+      "question": "In what year did the original Dragon Ball TV series begin and how many episodes are listed?",
+      "retrievalMs": 148.33554200000071,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.629662
+        },
+        {
+          "id": 813,
+          "title": "Dragon Ball Z",
+          "score": 0.61996806
+        },
+        {
+          "id": 225,
+          "title": "Dragon Ball GT",
+          "score": 0.604169
+        },
+        {
+          "id": 6033,
+          "title": "Dragon Ball Kai",
+          "score": 0.5797261
+        },
+        {
+          "id": 56894,
+          "title": "Dragon Ball Daima",
+          "score": 0.57071424
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-year",
+      "franchise": "Dragon Ball",
+      "kind": "metadata",
+      "mode": "bm25",
+      "question": "In what year did the original Dragon Ball TV series begin and how many episodes are listed?",
+      "retrievalMs": 145.56404099999781,
+      "retrieved": [
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 24.628347
+        },
+        {
+          "id": 6033,
+          "title": "Dragon Ball Kai",
+          "score": 17.94547
+        },
+        {
+          "id": 6714,
+          "title": "Dragon Ball Z: Atsumare! Gokuu World",
+          "score": 17.555841
+        },
+        {
+          "id": 5152,
+          "title": "Dragon Ball: Ossu! Kaettekita Son Gokuu to Nakama-tachi!!",
+          "score": 16.549835
+        },
+        {
+          "id": 37885,
+          "title": "Super Dragon Ball Heroes",
+          "score": 16.142982
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-year",
+      "franchise": "Dragon Ball",
+      "kind": "metadata",
+      "mode": "hybrid",
+      "question": "In what year did the original Dragon Ball TV series begin and how many episodes are listed?",
+      "retrievalMs": 151.47029199999815,
+      "retrieved": [
+        {
+          "id": 6033,
+          "title": "Dragon Ball Kai",
+          "score": 0.03226646
+        },
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 0.03181818
+        },
+        {
+          "id": 5152,
+          "title": "Dragon Ball: Ossu! Kaettekita Son Gokuu to Nakama-tachi!!",
+          "score": 0.030158732
+        },
+        {
+          "id": 22699,
+          "title": "Dragon Ball Z: Zenbu Misemasu Toshi Wasure Dragon Ball Z!",
+          "score": 0.029877368
+        },
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.02965368
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.2
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original Dragon Ball TV series began in 1986 and has 153 episodes listed [223].",
+        "sourceIds": [
+          223
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1871,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 36,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1907
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 223,
+            "title": "Dragon Ball",
+            "url": "https://myanimelist.net/anime/223/Dragon_Ball"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2146.428749999999
+    },
+    {
+      "caseId": "naruto-title",
+      "franchise": "Naruto",
+      "kind": "exact",
+      "mode": "dense",
+      "question": "What is the premise of the original Naruto TV series?",
+      "retrievalMs": 153.39662499999395,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.5677127
+        },
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 0.5097976
+        },
+        {
+          "id": 594,
+          "title": "Naruto: Takigakure no Shitou - Ore ga Eiyuu Dattebayo!",
+          "score": 0.46863258
+        },
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 0.46535027
+        },
+        {
+          "id": 1074,
+          "title": "Naruto Narutimate Hero 3: Tsuini Gekitotsu! Jounin vs. Genin!! Musabetsu Dairansen Taikai Kaisai!!",
+          "score": 0.45806533
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-title",
+      "franchise": "Naruto",
+      "kind": "exact",
+      "mode": "bm25",
+      "question": "What is the premise of the original Naruto TV series?",
+      "retrievalMs": 143.5890419999996,
+      "retrieved": [
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 11.7713585
+        },
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 10.763822
+        },
+        {
+          "id": 28755,
+          "title": "Boruto: Naruto the Movie",
+          "score": 10.330278
+        },
+        {
+          "id": 4107,
+          "title": "Tengen Toppa Gurren Lagann Movie 1: Gurren-hen",
+          "score": 9.556185
+        },
+        {
+          "id": 55791,
+          "title": "[Oshi no Ko] 2nd Season",
+          "score": 9.296893
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-title",
+      "franchise": "Naruto",
+      "kind": "exact",
+      "mode": "hybrid",
+      "question": "What is the premise of the original Naruto TV series?",
+      "retrievalMs": 148.689667000006,
+      "retrieved": [
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 0.032786883
+        },
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.03159204
+        },
+        {
+          "id": 28755,
+          "title": "Boruto: Naruto the Movie",
+          "score": 0.030213539
+        },
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 0.030158732
+        },
+        {
+          "id": 10659,
+          "title": "Naruto Soyokazeden Movie: Naruto to Mashin to Mitsu no Onegai Dattebayo!!",
+          "score": 0.028991597
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.5
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original Naruto TV series follows Naruto Uzumaki, a hyperactive ninja who is shunned by his village due to the Nine-Tailed Fox demon sealed within him. His ultimate goal is to become Hokage, the leader of Konohagakure, to gain the villagers' acknowledgment and respect. Throughout the series, he forms strong bonds with friends while facing various foes and challenges that test his resolve and abilities [20].",
+        "sourceIds": [
+          20
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1772,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 102,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1874
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 20,
+            "title": "Naruto",
+            "url": "https://myanimelist.net/anime/20/Naruto"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2493.463917000001
+    },
+    {
+      "caseId": "naruto-paraphrase",
+      "franchise": "Naruto",
+      "kind": "paraphrase",
+      "mode": "dense",
+      "question": "Which original ninja anime follows an ostracized boy with a fox demon sealed inside him who wants his village to acknowledge him?",
+      "retrievalMs": 146.4634159999987,
+      "retrieved": [
+        {
+          "id": 617,
+          "title": "Juubee Ninpuuchou",
+          "score": 0.5645963
+        },
+        {
+          "id": 51098,
+          "title": "Shinobi no Ittoki",
+          "score": 0.5616574
+        },
+        {
+          "id": 56285,
+          "title": "Ninja Kamui",
+          "score": 0.53386426
+        },
+        {
+          "id": 594,
+          "title": "Naruto: Takigakure no Shitou - Ore ga Eiyuu Dattebayo!",
+          "score": 0.53137743
+        },
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.53100705
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.2
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-paraphrase",
+      "franchise": "Naruto",
+      "kind": "paraphrase",
+      "mode": "bm25",
+      "question": "Which original ninja anime follows an ostracized boy with a fox demon sealed inside him who wants his village to acknowledge him?",
+      "retrievalMs": 143.51979199999914,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 33.34917
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 18.18209
+        },
+        {
+          "id": 617,
+          "title": "Juubee Ninpuuchou",
+          "score": 17.030897
+        },
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 16.769564
+        },
+        {
+          "id": 164,
+          "title": "Mononoke Hime",
+          "score": 15.691535
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-paraphrase",
+      "franchise": "Naruto",
+      "kind": "paraphrase",
+      "mode": "hybrid",
+      "question": "Which original ninja anime follows an ostracized boy with a fox demon sealed inside him who wants his village to acknowledge him?",
+      "retrievalMs": 149.0726250000007,
+      "retrieved": [
+        {
+          "id": 617,
+          "title": "Juubee Ninpuuchou",
+          "score": 0.032795697
+        },
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.032291666
+        },
+        {
+          "id": 51098,
+          "title": "Shinobi no Ittoki",
+          "score": 0.030477948
+        },
+        {
+          "id": 7592,
+          "title": "Nurarihyon no Mago",
+          "score": 0.030309988
+        },
+        {
+          "id": 10020,
+          "title": "Ore no Imouto ga Konnani Kawaii Wake ga Nai Specials",
+          "score": 0.016393442
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.5
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The original ninja anime that follows an ostracized boy with a fox demon sealed inside him who wants his village to acknowledge him is \"Naruto\". It features Naruto Uzumaki, who struggles for recognition in his village while carrying the burden of the Nine-Tailed Fox demon sealed within him. The series has 220 episodes [20].",
+        "sourceIds": [
+          20
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1832,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 85,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1917
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 20,
+            "title": "Naruto",
+            "url": "https://myanimelist.net/anime/20/Naruto"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 2627.5637080000015
+    },
+    {
+      "caseId": "naruto-seal",
+      "franchise": "Naruto",
+      "kind": "fact",
+      "mode": "dense",
+      "question": "According to the Naruto synopsis, who sealed the Nine-Tailed Fox inside the newborn protagonist?",
+      "retrievalMs": 149.36779200000456,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.49635786
+        },
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 0.42127684
+        },
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 0.40980828
+        },
+        {
+          "id": 594,
+          "title": "Naruto: Takigakure no Shitou - Ore ga Eiyuu Dattebayo!",
+          "score": 0.40855572
+        },
+        {
+          "id": 4437,
+          "title": "Naruto: Shippuuden Movie 2 - Kizuna",
+          "score": 0.40718845
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-seal",
+      "franchise": "Naruto",
+      "kind": "fact",
+      "mode": "bm25",
+      "question": "According to the Naruto synopsis, who sealed the Nine-Tailed Fox inside the newborn protagonist?",
+      "retrievalMs": 143.41312499999913,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 41.0534
+        },
+        {
+          "id": 13667,
+          "title": "Naruto: Shippuuden Movie 6 - Road to Ninja",
+          "score": 21.174397
+        },
+        {
+          "id": 34281,
+          "title": "High School DxD Hero",
+          "score": 13.79624
+        },
+        {
+          "id": 8246,
+          "title": "Naruto: Shippuuden Movie 4 - The Lost Tower",
+          "score": 13.634837
+        },
+        {
+          "id": 52969,
+          "title": "Jitsu wa Ore, Saikyou deshita?",
+          "score": 13.2564535
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-seal",
+      "franchise": "Naruto",
+      "kind": "fact",
+      "mode": "hybrid",
+      "question": "According to the Naruto synopsis, who sealed the Nine-Tailed Fox inside the newborn protagonist?",
+      "retrievalMs": 149.96733400000085,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.033333335
+        },
+        {
+          "id": 13667,
+          "title": "Naruto: Shippuuden Movie 6 - Road to Ninja",
+          "score": 0.031778056
+        },
+        {
+          "id": 4437,
+          "title": "Naruto: Shippuuden Movie 2 - Kizuna",
+          "score": 0.030117754
+        },
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 0.029116046
+        },
+        {
+          "id": 10589,
+          "title": "Naruto: Shippuuden Movie 5 - Blood Prison",
+          "score": 0.02857726
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The Fourth Hokage sealed the Nine-Tailed Fox inside the newborn Naruto Uzumaki to end the demon's rampage during its attack on Konohagakure [20].",
+        "sourceIds": [
+          20
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 1990,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 52,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2042
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 20,
+            "title": "Naruto",
+            "url": "https://myanimelist.net/anime/20/Naruto"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1978.4543750000012
+    },
+    {
+      "caseId": "naruto-episodes",
+      "franchise": "Naruto",
+      "kind": "metadata",
+      "mode": "dense",
+      "question": "How many episodes does the original Naruto series have, excluding Shippuden?",
+      "retrievalMs": 148.45000000000437,
+      "retrieved": [
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 0.5461788
+        },
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.49068087
+        },
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 0.44992578
+        },
+        {
+          "id": 7367,
+          "title": "Naruto: The Cross Roads",
+          "score": 0.43407708
+        },
+        {
+          "id": 6325,
+          "title": "Naruto: Shippuuden Movie 3 - Hi no Ishi wo Tsugu Mono",
+          "score": 0.4259403
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 0.5
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-episodes",
+      "franchise": "Naruto",
+      "kind": "metadata",
+      "mode": "bm25",
+      "question": "How many episodes does the original Naruto series have, excluding Shippuden?",
+      "retrievalMs": 140.982041999996,
+      "retrieved": [
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 16.191425
+        },
+        {
+          "id": 4437,
+          "title": "Naruto: Shippuuden Movie 2 - Kizuna",
+          "score": 15.558125
+        },
+        {
+          "id": 10686,
+          "title": "Naruto: Honoo no Chuunin Shiken! Naruto vs. Konohamaru!!",
+          "score": 14.798983
+        },
+        {
+          "id": 16870,
+          "title": "The Last: Naruto the Movie",
+          "score": 14.543627
+        },
+        {
+          "id": 19511,
+          "title": "Naruto: Shippuuden - Sunny Side Battle",
+          "score": 14.459096
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-episodes",
+      "franchise": "Naruto",
+      "kind": "metadata",
+      "mode": "hybrid",
+      "question": "How many episodes does the original Naruto series have, excluding Shippuden?",
+      "retrievalMs": 151.43229200000496,
+      "retrieved": [
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 0.032795697
+        },
+        {
+          "id": 1735,
+          "title": "Naruto: Shippuuden",
+          "score": 0.03181818
+        },
+        {
+          "id": 4437,
+          "title": "Naruto: Shippuuden Movie 2 - Kizuna",
+          "score": 0.031778056
+        },
+        {
+          "id": 10686,
+          "title": "Naruto: Honoo no Chuunin Shiken! Naruto vs. Konohamaru!!",
+          "score": 0.031280547
+        },
+        {
+          "id": 16870,
+          "title": "The Last: Naruto the Movie",
+          "score": 0.03036577
+        }
+      ],
+      "metrics": {
+        "hit": 0,
+        "reciprocalRank": 0
+      },
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The catalog does not provide the episode count for the original Naruto series, excluding Shippuden.",
+        "sourceIds": [],
+        "insufficientContext": true,
+        "usage": {
+          "input_tokens": 1874,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 33,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1907
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": []
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": false,
+        "abstentionCorrect": false,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": false
+      },
+      "answerMs": 2144.277374999998
+    },
+    {
+      "caseId": "op-unknown",
+      "franchise": "One Piece",
+      "kind": "unanswerable",
+      "mode": "dense",
+      "question": "What is the exact physical identity of the One Piece treasure? Use only the catalog.",
+      "retrievalMs": 147.96387500000128,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.46624506
+        },
+        {
+          "id": 38419,
+          "title": "Tokyo One Piece Tower: Tongari Shima no Dai Hihou",
+          "score": 0.45117038
+        },
+        {
+          "id": 33338,
+          "title": "One Piece: Heart of Gold",
+          "score": 0.40750885
+        },
+        {
+          "id": 459,
+          "title": "One Piece Movie 01",
+          "score": 0.39587188
+        },
+        {
+          "id": 1094,
+          "title": "One Piece: Umi no Heso no Daibouken-hen",
+          "score": 0.3897025
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-unknown",
+      "franchise": "One Piece",
+      "kind": "unanswerable",
+      "mode": "bm25",
+      "question": "What is the exact physical identity of the One Piece treasure? Use only the catalog.",
+      "retrievalMs": 143.90345800000068,
+      "retrieved": [
+        {
+          "id": 38419,
+          "title": "Tokyo One Piece Tower: Tongari Shima no Dai Hihou",
+          "score": 16.541998
+        },
+        {
+          "id": 465,
+          "title": "One Piece Movie 07: Karakuri-jou no Mecha Kyohei",
+          "score": 14.720712
+        },
+        {
+          "id": 33338,
+          "title": "One Piece: Heart of Gold",
+          "score": 14.273006
+        },
+        {
+          "id": 1237,
+          "title": "One Piece: Oounabara ni Hirake! Dekkai Dekkai Chichi no Yume!",
+          "score": 14.151237
+        },
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 13.824038
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "op-unknown",
+      "franchise": "One Piece",
+      "kind": "unanswerable",
+      "mode": "hybrid",
+      "question": "What is the exact physical identity of the One Piece treasure? Use only the catalog.",
+      "retrievalMs": 147.44391699999687,
+      "retrieved": [
+        {
+          "id": 38419,
+          "title": "Tokyo One Piece Tower: Tongari Shima no Dai Hihou",
+          "score": 0.03306011
+        },
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.032291666
+        },
+        {
+          "id": 33338,
+          "title": "One Piece: Heart of Gold",
+          "score": 0.032258064
+        },
+        {
+          "id": 459,
+          "title": "One Piece Movie 01",
+          "score": 0.031024532
+        },
+        {
+          "id": 1094,
+          "title": "One Piece: Umi no Heso no Daibouken-hen",
+          "score": 0.031009614
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The catalog does not provide the exact physical identity of the One Piece treasure. It mentions that the late King of the Pirates, Gol D. Roger, stirred up the world by disclosing the whereabouts of his hoard of riches, but does not specify what the treasure actually is [21].",
+        "sourceIds": [],
+        "insufficientContext": true,
+        "usage": {
+          "input_tokens": 1518,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 73,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1591
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": []
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": null,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": false,
+        "expectedSourceCited": null
+      },
+      "answerMs": 2135.3922079999975
+    },
+    {
+      "caseId": "bleach-unknown",
+      "franchise": "Bleach",
+      "kind": "unanswerable",
+      "mode": "dense",
+      "question": "What is Ichigo's exact numerical power level at the end of Bleach? Use only the catalog.",
+      "retrievalMs": 149.69329099999595,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.4681237
+        },
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.43024805
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 0.4276912
+        },
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 0.41567641
+        },
+        {
+          "id": 54171,
+          "title": "Bleach: Shuku! Rukia Dakkan! Kagayaku! Shinigami Juuban Shoubu! Mitai Shinigami Doon to Misemasu Special",
+          "score": 0.39185584
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-unknown",
+      "franchise": "Bleach",
+      "kind": "unanswerable",
+      "mode": "bm25",
+      "question": "What is Ichigo's exact numerical power level at the end of Bleach? Use only the catalog.",
+      "retrievalMs": 144.15795800000342,
+      "retrieved": [
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 21.338732
+        },
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 20.147776
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 19.104473
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 18.883852
+        },
+        {
+          "id": 8247,
+          "title": "Bleach Movie 4: Jigoku-hen",
+          "score": 18.007984
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "bleach-unknown",
+      "franchise": "Bleach",
+      "kind": "unanswerable",
+      "mode": "hybrid",
+      "question": "What is Ichigo's exact numerical power level at the end of Bleach? Use only the catalog.",
+      "retrievalMs": 148.8316249999989,
+      "retrieved": [
+        {
+          "id": 41467,
+          "title": "Bleach: Sennen Kessen-hen",
+          "score": 0.03306011
+        },
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.032795697
+        },
+        {
+          "id": 53998,
+          "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+          "score": 0.03226646
+        },
+        {
+          "id": 56784,
+          "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+          "score": 0.032002047
+        },
+        {
+          "id": 834,
+          "title": "Bleach: The Sealed Sword Frenzy",
+          "score": 0.03076923
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The catalog does not provide Ichigo's exact numerical power level at the end of Bleach.",
+        "sourceIds": [],
+        "insufficientContext": true,
+        "usage": {
+          "input_tokens": 1865,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 33,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1898
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": []
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": null,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": null
+      },
+      "answerMs": 1803.5081250000003
+    },
+    {
+      "caseId": "db-unknown",
+      "franchise": "Dragon Ball",
+      "kind": "unanswerable",
+      "mode": "dense",
+      "question": "What is Bulma's exact home street address in the original Dragon Ball? Use only the catalog.",
+      "retrievalMs": 147.39658300000156,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.4542458
+        },
+        {
+          "id": 813,
+          "title": "Dragon Ball Z",
+          "score": 0.4254116
+        },
+        {
+          "id": 225,
+          "title": "Dragon Ball GT",
+          "score": 0.416232
+        },
+        {
+          "id": 892,
+          "title": "Dragon Ball Movie 3: Makafushigi Daibouken",
+          "score": 0.4012891
+        },
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 0.39924306
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-unknown",
+      "franchise": "Dragon Ball",
+      "kind": "unanswerable",
+      "mode": "bm25",
+      "question": "What is Bulma's exact home street address in the original Dragon Ball? Use only the catalog.",
+      "retrievalMs": 141.65612500000134,
+      "retrieved": [
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 24.407343
+        },
+        {
+          "id": 895,
+          "title": "Dragon Ball Z Movie 02: Kono Yo de Ichiban Tsuyoi Yatsu",
+          "score": 21.164747
+        },
+        {
+          "id": 985,
+          "title": "Dragon Ball Z Special 2: Zetsubou e no Hankou!! Nokosareta Chousenshi - Gohan to Trunks",
+          "score": 20.440065
+        },
+        {
+          "id": 502,
+          "title": "Dragon Ball Movie 1: Shen Long no Densetsu",
+          "score": 20.090769
+        },
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 19.797825
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "db-unknown",
+      "franchise": "Dragon Ball",
+      "kind": "unanswerable",
+      "mode": "hybrid",
+      "question": "What is Bulma's exact home street address in the original Dragon Ball? Use only the catalog.",
+      "retrievalMs": 148.86241700000392,
+      "retrieved": [
+        {
+          "id": 2520,
+          "title": "Dragon Ball Specials",
+          "score": 0.032291666
+        },
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.032291666
+        },
+        {
+          "id": 892,
+          "title": "Dragon Ball Movie 3: Makafushigi Daibouken",
+          "score": 0.0305789
+        },
+        {
+          "id": 897,
+          "title": "Dragon Ball Z Movie 04: Super Saiyajin da Son Gokuu",
+          "score": 0.030309988
+        },
+        {
+          "id": 895,
+          "title": "Dragon Ball Z Movie 02: Kono Yo de Ichiban Tsuyoi Yatsu",
+          "score": 0.029726775
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The catalog does not provide Bulma's exact home street address in the original Dragon Ball.",
+        "sourceIds": [],
+        "insufficientContext": true,
+        "usage": {
+          "input_tokens": 1912,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1944
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": []
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": null,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": null
+      },
+      "answerMs": 2022.926333000003
+    },
+    {
+      "caseId": "naruto-unknown",
+      "franchise": "Naruto",
+      "kind": "unanswerable",
+      "mode": "dense",
+      "question": "What is Naruto's bank account number? Use only the catalog.",
+      "retrievalMs": 145.20812500000466,
+      "retrieved": [
+        {
+          "id": 10659,
+          "title": "Naruto Soyokazeden Movie: Naruto to Mashin to Mitsu no Onegai Dattebayo!!",
+          "score": 0.36546737
+        },
+        {
+          "id": 10075,
+          "title": "Naruto x UT",
+          "score": 0.3602136
+        },
+        {
+          "id": 761,
+          "title": "Naruto: Akaki Yotsuba no Clover wo Sagase",
+          "score": 0.35184562
+        },
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.35066172
+        },
+        {
+          "id": 7367,
+          "title": "Naruto: The Cross Roads",
+          "score": 0.34522313
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-unknown",
+      "franchise": "Naruto",
+      "kind": "unanswerable",
+      "mode": "bm25",
+      "question": "What is Naruto's bank account number? Use only the catalog.",
+      "retrievalMs": 143.84941699999763,
+      "retrieved": [
+        {
+          "id": 761,
+          "title": "Naruto: Akaki Yotsuba no Clover wo Sagase",
+          "score": 16.611492
+        },
+        {
+          "id": 10075,
+          "title": "Naruto x UT",
+          "score": 13.50866
+        },
+        {
+          "id": 7769,
+          "title": "Ookami-san to Shichinin no Nakama-tachi",
+          "score": 11.693945
+        },
+        {
+          "id": 594,
+          "title": "Naruto: Takigakure no Shitou - Ore ga Eiyuu Dattebayo!",
+          "score": 11.678966
+        },
+        {
+          "id": 10589,
+          "title": "Naruto: Shippuuden Movie 5 - Blood Prison",
+          "score": 10.688195
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null
+    },
+    {
+      "caseId": "naruto-unknown",
+      "franchise": "Naruto",
+      "kind": "unanswerable",
+      "mode": "hybrid",
+      "question": "What is Naruto's bank account number? Use only the catalog.",
+      "retrievalMs": 149.32066699999996,
+      "retrieved": [
+        {
+          "id": 761,
+          "title": "Naruto: Akaki Yotsuba no Clover wo Sagase",
+          "score": 0.032795697
+        },
+        {
+          "id": 10075,
+          "title": "Naruto x UT",
+          "score": 0.032786883
+        },
+        {
+          "id": 10589,
+          "title": "Naruto: Shippuuden Movie 5 - Blood Prison",
+          "score": 0.031009614
+        },
+        {
+          "id": 2472,
+          "title": "Naruto: Shippuuden Movie 1",
+          "score": 0.029850746
+        },
+        {
+          "id": 10659,
+          "title": "Naruto Soyokazeden Movie: Naruto to Mashin to Mitsu no Onegai Dattebayo!!",
+          "score": 0.02965368
+        }
+      ],
+      "metrics": null,
+      "filterCompliance": null,
+      "answer": {
+        "answer": "The catalog does not provide Naruto's bank account number.",
+        "sourceIds": [],
+        "insufficientContext": true,
+        "usage": {
+          "input_tokens": 1680,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 25,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1705
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": []
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": null,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": null
+      },
+      "answerMs": 1813.6368749999965
+    },
+    {
+      "caseId": "op-filter",
+      "franchise": "One Piece",
+      "kind": "filter",
+      "mode": "dense",
+      "question": "Find the original One Piece TV series released before 2000.",
+      "retrievalMs": 145.9175000000032,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.5799318
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "op-filter",
+      "franchise": "One Piece",
+      "kind": "filter",
+      "mode": "bm25",
+      "question": "Find the original One Piece TV series released before 2000.",
+      "retrievalMs": 142.7100419999988,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 9.736988
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "op-filter",
+      "franchise": "One Piece",
+      "kind": "filter",
+      "mode": "hybrid",
+      "question": "Find the original One Piece TV series released before 2000.",
+      "retrievalMs": 147.6617499999993,
+      "retrieved": [
+        {
+          "id": 21,
+          "title": "One Piece",
+          "score": 0.033333335
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true,
+      "answer": {
+        "answer": "The original One Piece TV series was released in 1999 [21].",
+        "sourceIds": [
+          21
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 565,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 31,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 596
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 21,
+            "title": "One Piece",
+            "url": "https://myanimelist.net/anime/21/One_Piece"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1723.3896249999962
+    },
+    {
+      "caseId": "bleach-filter",
+      "franchise": "Bleach",
+      "kind": "filter",
+      "mode": "dense",
+      "question": "Find the original Bleach TV series released before 2010.",
+      "retrievalMs": 149.18737499999406,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.53833604
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "bleach-filter",
+      "franchise": "Bleach",
+      "kind": "filter",
+      "mode": "bm25",
+      "question": "Find the original Bleach TV series released before 2010.",
+      "retrievalMs": 150.6293330000044,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 8.1203575
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "bleach-filter",
+      "franchise": "Bleach",
+      "kind": "filter",
+      "mode": "hybrid",
+      "question": "Find the original Bleach TV series released before 2010.",
+      "retrievalMs": 152.205667000002,
+      "retrieved": [
+        {
+          "id": 269,
+          "title": "Bleach",
+          "score": 0.033333335
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true,
+      "answer": {
+        "answer": "The original Bleach TV series was released in 2004 and consists of 366 episodes [269].",
+        "sourceIds": [
+          269
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 558,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 37,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 595
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 269,
+            "title": "Bleach",
+            "url": "https://myanimelist.net/anime/269/Bleach"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1880.2047500000044
+    },
+    {
+      "caseId": "db-filter",
+      "franchise": "Dragon Ball",
+      "kind": "filter",
+      "mode": "dense",
+      "question": "Find the original Dragon Ball TV series from 1986.",
+      "retrievalMs": 146.8077919999996,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.6279993
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "db-filter",
+      "franchise": "Dragon Ball",
+      "kind": "filter",
+      "mode": "bm25",
+      "question": "Find the original Dragon Ball TV series from 1986.",
+      "retrievalMs": 141.90320800000336,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 17.33434
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "db-filter",
+      "franchise": "Dragon Ball",
+      "kind": "filter",
+      "mode": "hybrid",
+      "question": "Find the original Dragon Ball TV series from 1986.",
+      "retrievalMs": 146.4909170000028,
+      "retrieved": [
+        {
+          "id": 223,
+          "title": "Dragon Ball",
+          "score": 0.033333335
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true,
+      "answer": {
+        "answer": "The original Dragon Ball TV series from 1986 has 153 episodes [223].",
+        "sourceIds": [
+          223
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 610,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 33,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 643
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 223,
+            "title": "Dragon Ball",
+            "url": "https://myanimelist.net/anime/223/Dragon_Ball"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1785.9544590000005
+    },
+    {
+      "caseId": "naruto-filter",
+      "franchise": "Naruto",
+      "kind": "filter",
+      "mode": "dense",
+      "question": "Find the original Naruto TV series from 2002.",
+      "retrievalMs": 148.67750000000524,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.52017164
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "naruto-filter",
+      "franchise": "Naruto",
+      "kind": "filter",
+      "mode": "bm25",
+      "question": "Find the original Naruto TV series from 2002.",
+      "retrievalMs": 141.65299999999843,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 15.783526
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true
+    },
+    {
+      "caseId": "naruto-filter",
+      "franchise": "Naruto",
+      "kind": "filter",
+      "mode": "hybrid",
+      "question": "Find the original Naruto TV series from 2002.",
+      "retrievalMs": 150.53737499999988,
+      "retrieved": [
+        {
+          "id": 20,
+          "title": "Naruto",
+          "score": 0.033333335
+        }
+      ],
+      "metrics": {
+        "hit": 1,
+        "reciprocalRank": 1
+      },
+      "filterCompliance": true,
+      "answer": {
+        "answer": "The original Naruto TV series from 2002 has 220 episodes [20].",
+        "sourceIds": [
+          20
+        ],
+        "insufficientContext": false,
+        "usage": {
+          "input_tokens": 509,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 32,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 541
+        },
+        "model": "gpt-4o-mini-2024-07-18",
+        "sources": [
+          {
+            "id": 20,
+            "title": "Naruto",
+            "url": "https://myanimelist.net/anime/20/Naruto"
+          }
+        ]
+      },
+      "answerMetrics": {
+        "expectedTermsPresent": true,
+        "abstentionCorrect": true,
+        "citationIdsValid": true,
+        "citationsConsistent": true,
+        "expectedSourceCited": true
+      },
+      "answerMs": 1960.2162089999983
+    }
+  ]
+}
