@@ -250,3 +250,27 @@ The UI's “How this answer was produced” disclosure shows metadata/economy/ad
 Model/pricing references checked: [GPT-5 nano](https://developers.openai.com/api/docs/models/gpt-5-nano), [GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini), [text-embedding-3-small](https://developers.openai.com/api/docs/models/text-embedding-3-small).
 
 Budget UX distinguishes daily exhaustion (resets at 00:00 UTC), cumulative exhaustion (owner action required), and owner pause. Only stronger-tier allowance exhaustion triggers an economical fallback; total/day limits and pause never trigger another model call. The read-only dashboard remains accessible after budget errors.
+
+## Split hosting: Vercel frontend + free Render API
+
+`vercel.json` builds the repository root with `npm run build` and serves `dist/`. Configure **only** the public `VITE_API_BASE_URL=https://<api>.onrender.com` on Vercel. Set Render's `ALLOWED_ORIGINS` to the exact Vercel production origin. The browser connects directly to Render; secret keys never enter Vercel's environment or the frontend bundle.
+
+`render.yaml` provisions a free Node API and free PostgreSQL database in Singapore. The build regenerates metadata from the pinned dataset without modifying or embedding the existing Qdrant corpus. PostgreSQL budget reservations use an advisory transaction lock shared across processes. A missing `DATABASE_URL` on Render fails closed rather than falling back to ephemeral SQLite. PostgreSQL connectivity errors also block new paid calls. Local development continues using SQLite.
+
+The free Render database expires 30 days after creation. Before expiry, migrate the budget history/controls to another persistent PostgreSQL database or upgrade the existing instance. Do not start a fresh ledger without carrying forward spending reservations. Free API instances sleep after inactivity; first requests may take about a minute. Saved report requests need no model credentials but still need the API to wake up. CORS restricts browser origins; it is not authentication or protection from direct API callers. Budget limits remain the cost boundary.
+
+Verification includes mocked database failure and transaction rollback tests. These tests do not substitute for a real PostgreSQL integration smoke test after provisioning. The earlier SQLite-only deployment guidance remains applicable to a paid service with a persistent disk; free Render uses the shared PostgreSQL path instead.
+
+### Live deployment — 6 December 2026
+
+- Public portfolio: https://anime-atlas-ritik.vercel.app
+- API: https://anime-atlas-api.onrender.com
+- Private source repository: https://github.com/hritikgupta92/anime-atlas
+- Render API service: `srv-dcahbagu01pc73d60t3g`
+- Render budget database: `dpg-dcahb0ou01pc73d5vqlg-a`
+
+Verified live: API health, the 72-row saved report, exact production CORS origin, and an economical GPT-5 nano RAG response with Bleach source 269. The public browser UI loaded evaluations and completed streaming with source links. Successful generated requests require a successful PostgreSQL reservation before model calls. The deployed corpus remains the existing Qdrant collection; deployment does not ingest or re-embed it.
+
+Both hosts are connected to the repository's `master` branch. Vercel has only `VITE_API_BASE_URL`; provider keys are masked secrets in Render. Preview frontend origins are intentionally not included in `ALLOWED_ORIGINS`.
+
+**Free database lifecycle:** created 6 December 2026, expected 30-day expiry around 5 January 2027; confirm the exact date in Render. Migrate/export the existing ledger before expiry. Budget reservations must carry forward. When PostgreSQL is inaccessible the API fails closed for paid calls. Never solve an outage by disabling the guard or starting an empty ledger.
