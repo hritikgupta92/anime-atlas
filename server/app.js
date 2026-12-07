@@ -13,7 +13,7 @@ export function createApp({service = createRagService(), limit = 10, timeoutMs =
   app.use('/api',(req,res,next)=>{
     const origin=req.get('Origin');
     if(origin&&allowedOrigins.includes(origin)){
-      res.set({'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});res.vary('Origin');
+      res.set({'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Cache-Control, Pragma, Priority'});res.vary('Origin');
     } else if(origin&&process.env.NODE_ENV==='production')return res.status(403).json({error:'This browser origin is not allowed.'});
     if(req.method==='OPTIONS')return res.sendStatus(204);
     next();
